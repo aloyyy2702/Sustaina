@@ -23,7 +23,6 @@ public class TipsAdapter extends RecyclerView.Adapter<TipsAdapter.TipViewHolder>
     @NonNull
     @Override
     public TipViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        // This connects to the item_tip.xml layout
         View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_tip, parent, false);
         return new TipViewHolder(view);
     }
@@ -37,8 +36,7 @@ public class TipsAdapter extends RecyclerView.Adapter<TipsAdapter.TipViewHolder>
         holder.tvDesc.setText(tip.getDescription());
         holder.tvCategory.setText(tip.getCategory()); // Displays the News Source name
 
-        // --- SMART ICON LOGIC ---
-        // We check the news title for keywords to pick the matching icon and color
+        // checking the news title for keywords to pick the matching icon and color
         String titleLower = tip.getTitle().toLowerCase();
 
         if (titleLower.contains("water") || titleLower.contains("ocean") || titleLower.contains("river") || titleLower.contains("sea")) {
@@ -81,8 +79,6 @@ public class TipsAdapter extends RecyclerView.Adapter<TipsAdapter.TipViewHolder>
     public int getItemCount() {
         return tipsList.size();
     }
-
-    // This class finds the views inside your item_tip.xml file
     public static class TipViewHolder extends RecyclerView.ViewHolder {
         TextView tvTitle, tvDesc, tvCategory;
         ImageView imgIcon;

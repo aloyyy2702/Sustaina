@@ -6,7 +6,7 @@ public class EcoTip {
     private String category;
     private String url; // <--- NEW FIELD
 
-    // Updated Constructor
+    // Constructor
     public EcoTip(String title, String description, String category, String url) {
         this.title = title;
         this.description = description;

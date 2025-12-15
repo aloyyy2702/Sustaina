@@ -14,7 +14,7 @@ public class RegisterActivity extends AppCompatActivity {
     EditText etName, etEmail, etPassword;
     Button btnRegister;
     TextView tvLoginLink;
-    DBHelper DB; // Call the database class
+    DBHelper DB;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

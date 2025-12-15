@@ -74,7 +74,6 @@ public class HomeActivity extends AppCompatActivity {
         Cursor cursor = DB.getUserActivities(email);
 
         if(cursor.getCount() == 0){
-            // Optional: Show empty state
         } else {
             while(cursor.moveToNext()){
                 View view = LayoutInflater.from(this).inflate(R.layout.item_recent_activity, recentContainer, false);

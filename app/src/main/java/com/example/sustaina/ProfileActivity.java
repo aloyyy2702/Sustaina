@@ -45,7 +45,7 @@ public class ProfileActivity extends AppCompatActivity {
         btnSignOut = findViewById(R.id.btnSignOut);
         btnDelete = findViewById(R.id.btnDeleteAccount);
 
-        // Load Data (The Advanced Version)
+        // Load Data (The Advanced Version with Streak)
         loadProfileData();
 
         // Sign Out Logic
@@ -82,8 +82,18 @@ public class ProfileActivity extends AppCompatActivity {
         int points = DB.getTotalPoints(userEmail);
         int count = DB.getTotalActivitiesCount(userEmail);
 
+        // --- NEW: STREAK CALCULATION ---
+        // This calls the function you added to DBHelper
+        int streak = DB.getStreak(userEmail);
+
         tvTotalPoints.setText(String.valueOf(points));
         tvTotalActivities.setText(String.valueOf(count));
+
+        // Find the Streak TextView (Ensure you added android:id="@+id/tvStreak" in XML)
+        TextView tvStreak = findViewById(R.id.tvStreak);
+        if (tvStreak != null) {
+            tvStreak.setText(String.valueOf(streak));
+        }
 
         // 2. RANK CALCULATION & PROGRESS
         TextView tvRank = findViewById(R.id.tvRank);

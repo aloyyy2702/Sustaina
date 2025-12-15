@@ -1,6 +1,7 @@
 package com.example.sustaina;
 
 import android.content.Intent;
+import android.content.SharedPreferences; // Import added
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -14,7 +15,7 @@ public class LoginActivity extends AppCompatActivity {
     EditText etEmail, etPassword;
     Button btnLogin;
     TextView tvRegister;
-    DBHelper DB; // Call the database class
+    DBHelper DB;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,7 +29,7 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin = findViewById(R.id.btnLogin);
         tvRegister = findViewById(R.id.tvRegister);
 
-        DB = new DBHelper(this); // Initialize DB
+        DB = new DBHelper(this);
 
         btnLogin.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -39,29 +40,33 @@ public class LoginActivity extends AppCompatActivity {
                 if(email.equals("") || password.equals(""))
                     Toast.makeText(LoginActivity.this, "Please enter all fields", Toast.LENGTH_SHORT).show();
                 else {
-                    // Check Database for Email and Password match
+                    // Check Database
                     Boolean checkuserpass = DB.checkEmailPassword(email, password);
 
                     if(checkuserpass){
                         Toast.makeText(LoginActivity.this, "Sign In Successful", Toast.LENGTH_SHORT).show();
 
-                        // ---------------------------------------------------------
-                        // 1. SAVE THE SESSION (ADD THIS PART NOW)
-                        // ---------------------------------------------------------
-                        android.content.SharedPreferences sp = getSharedPreferences("UserSession", MODE_PRIVATE);
-                        android.content.SharedPreferences.Editor editor = sp.edit();
-                        editor.putString("email", email); // We save the email variable you got from the text box above
+                        // 1. SAVE THE SESSION
+                        SharedPreferences sp = getSharedPreferences("UserSession", MODE_PRIVATE);
+                        SharedPreferences.Editor editor = sp.edit();
+                        editor.putString("email", email);
                         editor.apply();
-                        // ---------------------------------------------------------
 
-                        // 2. NAVIGATE TO HOME PAGE
-                        Intent intent = new Intent(getApplicationContext(), HomeActivity.class);
-                        startActivity(intent);
+                        // 2. CHECK FOR ADMIN (New Logic)
+                        if (email.equals("admin@sustaina.com")) {
+                            // Go to Special Admin Dashboard
+                            Intent intent = new Intent(getApplicationContext(), AdminActivity.class);
+                            startActivity(intent);
+                        } else {
+                            // Go to Normal User Home
+                            Intent intent = new Intent(getApplicationContext(), HomeActivity.class);
+                            startActivity(intent);
+                        }
 
-                        // Optional: Finish this activity so they can't go back to login by pressing back
+                        // Close login screen
                         finish();
 
-                    }else{
+                    } else {
                         Toast.makeText(LoginActivity.this, "Invalid Credentials", Toast.LENGTH_SHORT).show();
                     }
                 }

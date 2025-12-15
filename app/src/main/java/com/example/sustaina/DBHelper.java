@@ -256,4 +256,33 @@ public class DBHelper extends SQLiteOpenHelper {
         cursor.close();
         return streak;
     }
+    // --- ADMIN FUNCTIONS ---
+
+    // 1. Count All Users
+    public int getGlobalUserCount() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM users", null);
+        int count = 0;
+        if(cursor.moveToFirst()) count = cursor.getInt(0);
+        cursor.close();
+        return count;
+    }
+
+    // 2. Count All Logs (Global Impact)
+    public int getGlobalLogCount() {
+        SQLiteDatabase db = this.getReadableDatabase();
+        Cursor cursor = db.rawQuery("SELECT COUNT(*) FROM activities", null);
+        int count = 0;
+        if(cursor.moveToFirst()) count = cursor.getInt(0);
+        cursor.close();
+        return count;
+    }
+
+    // 3. NUCLEAR OPTION: Wipe Everything (Maintenance)
+    public void resetDatabase() {
+        SQLiteDatabase db = this.getWritableDatabase();
+        db.execSQL("DELETE FROM users WHERE email != 'admin@sustaina.com'"); // Keep admin alive
+        db.execSQL("DELETE FROM activities");
+        db.execSQL("DELETE FROM goals");
+    }
 }

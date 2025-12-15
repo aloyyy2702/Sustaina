@@ -40,10 +40,7 @@ public class GoalsActivity extends AppCompatActivity {
 
         loadGoals();
 
-        // Add Goal Button Logic (Shows a simple popup dialog)
         btnAddGoal.setOnClickListener(v -> showAddGoalDialog());
-
-        // Inside HomeActivity.java
 
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
         bottomNavigationView.setSelectedItemId(R.id.nav_goals);
@@ -81,7 +78,6 @@ public class GoalsActivity extends AppCompatActivity {
         Cursor cursor = DB.getGoals(userEmail);
 
         if (cursor.getCount() == 0) {
-            // Optional: Show "No goals yet" text
         } else {
             while (cursor.moveToNext()) {
                 // Get data
@@ -135,23 +131,19 @@ public class GoalsActivity extends AppCompatActivity {
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setPadding(60, 40, 60, 20);
 
-        // 1. REPLACEMENT: Use Spinner (Dropdown) instead of EditText
+        // REPLACEMENT: Use Spinner (Dropdown) instead of EditText
         final android.widget.Spinner typeSpinner = new android.widget.Spinner(this);
-
-        // These MUST match the names in your LogActivity buttons exactly!
         String[] activityTypes = {"Save Water", "Save Energy", "Recycle", "Transport", "Sustainable Shopping", "Eco Food Choice"};
 
         android.widget.ArrayAdapter<String> adapter = new android.widget.ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, activityTypes);
         typeSpinner.setAdapter(adapter);
         layout.addView(typeSpinner);
 
-        // 2. Target Input (Same as before)
         final EditText targetInput = new EditText(this);
         targetInput.setHint("Target Number (e.g., 50)");
         targetInput.setInputType(InputType.TYPE_CLASS_NUMBER);
         layout.addView(targetInput);
 
-        // 3. Unit Input (Same as before)
         final EditText unitInput = new EditText(this);
         unitInput.setHint("Unit (e.g., liters, items)");
         layout.addView(unitInput);

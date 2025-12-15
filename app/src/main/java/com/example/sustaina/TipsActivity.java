@@ -31,10 +31,6 @@ public class TipsActivity extends AppCompatActivity {
 
     // YOUR REAL API KEY
     private static final String API_KEY = "9aadf5e2aed44b4db211abf1015a5c6f";
-
-    // --- UPDATED SEARCH QUERY ---
-    // We now search for "eco tips" OR "green living" to filter out boring political news
-    // %22 means quotes ("") which forces an exact phrase match
     private static final String API_URL = "https://newsapi.org/v2/everything?q=%22eco%20tips%22%20OR%20%22green%20living%22%20OR%20%22environment%20hacks%22&language=en&sortBy=relevancy&pageSize=20&apiKey=" + API_KEY;
 
     @Override
@@ -55,7 +51,7 @@ public class TipsActivity extends AppCompatActivity {
         // Fetch Data from Real API
         fetchTipsFromApi();
 
-        // Bottom Nav Logic
+        // Bottom Nav
         BottomNavigationView bottomNav = findViewById(R.id.bottomNavigationView);
         bottomNav.setSelectedItemId(R.id.nav_tips);
         bottomNav.setOnItemSelectedListener(item -> {

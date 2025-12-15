@@ -5,7 +5,7 @@ import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.os.Vibrator; // Imported Vibrator
+import android.os.Vibrator;
 import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
@@ -38,8 +38,6 @@ public class LogActivity extends AppCompatActivity {
         if(getSupportActionBar() != null) getSupportActionBar().hide();
 
         DB = new DBHelper(this);
-
-        // Init Views
         cardWater = findViewById(R.id.cardWater);
         cardEnergy = findViewById(R.id.cardEnergy);
         cardRecycle = findViewById(R.id.cardRecycle);
@@ -52,7 +50,6 @@ public class LogActivity extends AppCompatActivity {
 
         BottomNavigationView bottomNav = findViewById(R.id.bottomNavigationView);
 
-        // Update the count for today immediately when page loads
         updateTodayCount();
 
         // --- Handle Card Selections ---
@@ -76,14 +73,11 @@ public class LogActivity extends AppCompatActivity {
             String notes = etNotes.getText().toString();
             String date = new SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(new Date());
 
-            // 1. Insert Activity
             Boolean checkInsert = DB.insertActivity(email, selectedType, notes, selectedPoints, date);
 
             if(checkInsert) {
-                // 2. Update Goals & Check for Completion
                 boolean goalCompleted = DB.updateGoalProgress(email, selectedType);
 
-                // 3. SHOW GAMIFIED POPUP
                 AlertDialog.Builder builder = new AlertDialog.Builder(LogActivity.this);
 
                 if (goalCompleted) {
@@ -112,8 +106,7 @@ public class LogActivity extends AppCompatActivity {
             }
         });
 
-
-        // Bottom Navigation Logic
+        // bottom navigation
         BottomNavigationView bottomNavigationView = findViewById(R.id.bottomNavigationView);
         bottomNavigationView.setSelectedItemId(R.id.nav_log);
 
@@ -168,7 +161,6 @@ public class LogActivity extends AppCompatActivity {
         cardFood.setCardBackgroundColor(Color.WHITE);
     }
 
-    // --- NEW HELPER METHOD FOR VIBRATION ---
     private void triggerVibration() {
         Vibrator v = (Vibrator) getSystemService(Context.VIBRATOR_SERVICE);
         // Vibrate for 500 milliseconds (half a second)

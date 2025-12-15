@@ -28,6 +28,7 @@
         <activity android:name=".GoalsActivity" />
         <activity android:name=".TipsActivity" />
         <activity android:name=".ProfileActivity" />
+        <activity android:name=".AdminActivity" />
     </application>
 
 </manifest>
