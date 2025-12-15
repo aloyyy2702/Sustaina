@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#6200EE</color>
+    <color name="purple_700">#3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+
+    <color name="sustaina_green">#4CAF50</color>
+    <color name="input_bg">#F5F5F5</color>
+    <color name="bg_color">#F9FFFF</color>
+    <color name="text_grey">#757575</color>
+
+
+    <color name="water_blue">#2196F3</color>
+    <color name="energy_yellow">#FFC107</color>
+    <color name="recycle_green">#4CAF50</color>
+    <color name="co2_purple">#9C27B0</color>
+    <color name="card_bg">#FFFFFF</color>
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="shopping_pink">#F8BBD0</color>
+    <color name="food_orange">#FFE0B2</color>
+    <color name="today_card_bg">#E8F5E9</color>
+
+</resources>
