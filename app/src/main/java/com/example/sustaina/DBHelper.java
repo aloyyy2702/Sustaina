@@ -285,4 +285,16 @@ public class DBHelper extends SQLiteOpenHelper {
         db.execSQL("DELETE FROM activities");
         db.execSQL("DELETE FROM goals");
     }
+    // ... inside DBHelper.java ...
+
+    // Update User Profile (Name Only)
+    public boolean updateProfile(String email, String newName) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues contentValues = new ContentValues();
+        contentValues.put("name", newName);
+
+        // We update the row where the email matches the logged-in user
+        long result = db.update("users", contentValues, "email=?", new String[]{email});
+        return result != -1;
+    }
 }
